@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD - Ksheera Sagara</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    background: #ffffff;
+    line-height: 1.65;
+  }
+
+  /* Cover Page */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d4f1c 0%, #1b5e20 40%, #0a3d12 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover-logo {
+    font-size: 64px;
+    margin-bottom: 24px;
+  }
+  .cover-kannada {
+    font-size: 38pt;
+    font-weight: 700;
+    color: #69f0ae;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 12px rgba(105,240,174,0.4);
+  }
+  .cover-english {
+    font-size: 20pt;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+  }
+  .cover-badge {
+    background: rgba(105,240,174,0.15);
+    border: 1px solid rgba(105,240,174,0.4);
+    color: #69f0ae;
+    padding: 8px 28px;
+    border-radius: 50px;
+    font-size: 10pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 60px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 480px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .cover-meta-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: left;
+  }
+  .cover-meta-label {
+    font-size: 7.5pt;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .cover-meta-value {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* Main content wrapper */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 50px;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1b5e20;
+    border-bottom: 3px solid #1b5e20;
+    padding-bottom: 10px;
+    margin: 40px 0 20px 0;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 15pt;
+    font-weight: 600;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+    padding-left: 14px;
+    margin: 32px 0 14px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #388e3c;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #43a047;
+    margin: 16px 0 8px 0;
+  }
+
+  /* Paragraphs */
+  p {
+    margin: 10px 0;
+    color: #2c2c2c;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  thead tr {
+    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    color: white;
+  }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.5px;
+  }
+  tbody tr:nth-child(even) {
+    background: #f1f8f1;
+  }
+  tbody tr:nth-child(odd) {
+    background: #ffffff;
+  }
+  tbody tr:hover {
+    background: #e8f5e9;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #2c2c2c;
+    vertical-align: top;
+  }
+  td:first-child {
+    font-weight: 500;
+    color: #1b5e20;
+  }
+
+  /* Code blocks */
+  pre {
+    background: #1a1a2e;
+    color: #69f0ae;
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 16px 0;
+    page-break-inside: avoid;
+    border-left: 4px solid #2e7d32;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #e8f5e9;
+    color: #1b5e20;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9pt;
+  }
+  pre code {
+    background: none;
+    color: #69f0ae;
+    padding: 0;
+  }
+
+  /* Lists */
+  ul, ol {
+    margin: 10px 0 10px 24px;
+    color: #2c2c2c;
+  }
+  li {
+    margin: 5px 0;
+  }
+
+  /* Horizontal rule */
+  hr {
+    border: none;
+    border-top: 2px solid #e8f5e9;
+    margin: 32px 0;
+  }
+
+  /* Strong */
+  strong {
+    color: #1b5e20;
+    font-weight: 600;
+  }
+
+  /* Section number badges */
+  h1::before {
+    content: '';
+  }
+
+  /* Page numbers via print */
+  @media print {
+    body { font-size: 10.5pt; }
+    .cover { min-height: 100vh; }
+    h1, h2, h3 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+    pre { page-break-inside: avoid; }
+    @page {
+      margin: 2cm 2.2cm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 9pt;
+        color: #888;
+      }
+    }
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 60px;
+    padding: 24px 0;
+    border-top: 2px solid #e8f5e9;
+    text-align: center;
+    color: #888;
+    font-size: 9pt;
+  }
+  .footer strong {
+    color: #2e7d32;
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="cover">
+  <div class="cover-logo">🥛</div>
+  <div class="cover-kannada">ಕ್ಷೀರ ಸಾಗರ</div>
+  <div class="cover-english">Ksheera Sagara</div>
+  <div class="cover-badge">Product Requirements Document</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Version</div>
+      <div class="cover-meta-value">1.0</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Date</div>
+      <div class="cover-meta-value">May 2026</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Platform</div>
+      <div class="cover-meta-value">Android</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Status</div>
+      <div class="cover-meta-value">Complete</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Language</div>
+      <div class="cover-meta-value">Kotlin + Compose</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Database</div>
+      <div class="cover-meta-value">Room (SQLite)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+<h1 id="product-requirements-document-prd">Product Requirements Document (PRD)</h1>
+<h2 id="project-ksheera-sagara">Project: Ksheera Sagara (ಕ್ಷೀರ ಸಾಗರ)</h2>
+<h3 id="dairy-financial-management-android-application">Dairy Financial Management Android Application</h3>
+<hr />
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document Version</strong></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>May 17, 2026</td>
+</tr>
+<tr>
+<td><strong>Platform</strong></td>
+<td>Android (Mobile Application)</td>
+</tr>
+<tr>
+<td><strong>Package Name</strong></td>
+<td><code>com.example.ksheerasagara</code></td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>Kannada / English (Bilingual)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Development Complete</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-project-overview">Project Overview</a></li>
+<li><a href="#2-problem-statement">Problem Statement</a></li>
+<li><a href="#3-project-objectives">Project Objectives</a></li>
+<li><a href="#4-stakeholders">Stakeholders</a></li>
+<li><a href="#5-scope">Scope</a></li>
+<li><a href="#6-functional-requirements">Functional Requirements</a></li>
+<li><a href="#7-non-functional-requirements">Non-Functional Requirements</a></li>
+<li><a href="#8-data-model--database-design">Data Model &amp; Database Design</a></li>
+<li><a href="#9-technology-stack">Technology Stack</a></li>
+<li><a href="#10-application-architecture">Application Architecture</a></li>
+<li><a href="#11-navigation-structure">Navigation Structure</a></li>
+<li><a href="#12-uiux-requirements">UI/UX Requirements</a></li>
+<li><a href="#13-constraints--assumptions">Constraints &amp; Assumptions</a></li>
+<li><a href="#14-future-enhancements">Future Enhancements</a></li>
+</ol>
+<hr />
+<h2 id="1-project-overview">1. Project Overview</h2>
+<p><strong>Ksheera Sagara</strong> (Kannada: ಕ್ಷೀರ ಸಾಗರ, meaning "Ocean of Milk") is a financial management Android application designed specifically for dairy farmers. The application enables farmers to digitally record and monitor daily milk income, categorized farm expenses, and individual cow performance — replacing traditional paper-based ledgers with a smart, data-driven alternative.</p>
+<p>The app provides real-time profit/loss visibility, monthly financial summaries, expense breakdowns via pie charts, and actionable farm management insights — all accessible offline on an Android smartphone.</p>
+<hr />
+<h2 id="2-problem-statement">2. Problem Statement</h2>
+<p>Indian dairy farmers, particularly small and medium-scale operators, face critical challenges in financial management:</p>
+<ul>
+<li><strong>No financial visibility</strong>: Farmers typically maintain manual registers to record milk sales and expenses. Calculating monthly profit or loss requires tedious manual summation.</li>
+<li><strong>No per-cow tracking</strong>: Farmers cannot easily identify which cows are profitable and which are draining resources.</li>
+<li><strong>Reactive decision-making</strong>: Without expense breakdowns or trend data, cost-cutting measures are guesswork rather than data-driven.</li>
+<li><strong>Language barriers</strong>: Most financial tools are available only in English, making them inaccessible to rural, Kannada-speaking farmers.</li>
+<li><strong>No internet dependency for farm data</strong>: Farm areas often have poor connectivity, requiring a fully offline-capable solution.</li>
+</ul>
+<hr />
+<h2 id="3-project-objectives">3. Project Objectives</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enable daily recording of milk sales (income) with per-cow, per-session tracking</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Enable categorized expense tracking (Fodder, Medical, Labor, Electricity, Other)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Display real-time monthly profit/loss on a visual dashboard</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Provide per-cow production and income analytics</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Generate shareable monthly financial summary reports</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deliver actionable insights based on expense-to-income ratios</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Operate fully offline without any internet connectivity requirement</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Provide a bilingual (Kannada + English) interface</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-stakeholders">4. Stakeholders</h2>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role</th>
+<th>Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dairy Farmers</strong></td>
+<td>Primary End Users</td>
+<td>Track income, expenses, and profitability</td>
+</tr>
+<tr>
+<td><strong>Farm Managers</strong></td>
+<td>Secondary Users</td>
+<td>Oversee herd performance and financial health</td>
+</tr>
+<tr>
+<td><strong>Developer / Student</strong></td>
+<td>Developer</td>
+<td>Build and maintain the application</td>
+</tr>
+<tr>
+<td><strong>Academic Institution</strong></td>
+<td>Project Evaluator</td>
+<td>Assess the technical implementation and innovation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-scope">5. Scope</h2>
+<h3 id="51-in-scope">5.1 In Scope</h3>
+<ul>
+<li>User registration and local session management (Room DB)</li>
+<li>Milk income logging per cow, per session (Morning / Evening)</li>
+<li>Categorized expense logging</li>
+<li>Dashboard with monthly financial KPIs</li>
+<li>Cow management (add, edit, deactivate)</li>
+<li>Monthly financial summary with expense breakdown and pie chart</li>
+<li>Actionable farm insights engine</li>
+<li>Share monthly report functionality</li>
+</ul>
+<h3 id="52-out-of-scope">5.2 Out of Scope</h3>
+<ul>
+<li>Cloud sync or remote backup</li>
+<li>Multi-user / farm collaboration features</li>
+<li>PDF export of reports</li>
+<li>SMS / WhatsApp integration for report sharing</li>
+<li>Cattle health records / veterinary module</li>
+<li>Market price feed integration</li>
+</ul>
+<hr />
+<h2 id="6-functional-requirements">6. Functional Requirements</h2>
+<h3 id="61-dashboard-screen">6.1 Dashboard Screen</h3>
+<p><strong>Route:</strong> <code>dashboard</code></p>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-D01</td>
+<td>Display current month's <strong>Total Income</strong> (₹) from milk sales</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D02</td>
+<td>Display current month's <strong>Total Expenses</strong> (₹) across all categories</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D03</td>
+<td>Display <strong>Net Profit / Loss</strong> (₹) with visual profit/loss indicator (green/red)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D04</td>
+<td>Display <strong>Total Milk Produced</strong> (in liters) for the month</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D05</td>
+<td>Display <strong>Profit per Liter</strong> (₹/L) metric</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D06</td>
+<td>Show <strong>expense pie chart</strong> broken down by category (Fodder, Medical, Labor, Electricity, Other)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D07</td>
+<td>Allow <strong>month/year selection</strong> via a date picker dialog</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-D08</td>
+<td>Show a <strong>cost-saving tip</strong> when fodder costs exceed 50% of income</td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-D09</td>
+<td>Animate financial health banner with gradient (green = profit, red = loss)</td>
+<td>Should Have</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="62-income-log-screen">6.2 Income Log Screen</h3>
+<p><strong>Route:</strong> <code>income</code></p>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-I01</td>
+<td>Allow farmers to <strong>add a new milk entry</strong> with: Date, Cow, Session (Morning/Evening), Liters, Fat %, SNF %, Rate per Liter</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I02</td>
+<td>Auto-calculate <strong>Total Income</strong> = Liters × Rate per Liter on entry</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I03</td>
+<td>Display a scrollable <strong>list of all past income entries</strong> sorted by date (newest first)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I04</td>
+<td>Allow <strong>editing</strong> of existing milk entries</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I05</td>
+<td>Allow <strong>deletion</strong> of milk entries with confirmation</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I06</td>
+<td>Filter entries by <strong>date range</strong></td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-I07</td>
+<td>Link milk entry to a specific <strong>cow</strong> from the cow register</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-I08</td>
+<td>Support <strong>optional notes</strong> field for each entry</td>
+<td>Could Have</td>
+</tr>
+<tr>
+<td>FR-I09</td>
+<td>Show <strong>monthly income total</strong> at top of screen</td>
+<td>Should Have</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="63-expense-log-screen">6.3 Expense Log Screen</h3>
+<p><strong>Route:</strong> <code>expenses</code></p>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-E01</td>
+<td>Allow farmers to <strong>add an expense</strong> with: Date, Category, Amount (₹), Description</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-E02</td>
+<td>Support <strong>5 expense categories</strong>: Fodder, Medical, Labor, Electricity, Other</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-E03</td>
+<td>Display all expenses in a <strong>scrollable list</strong> sorted by date (newest first)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-E04</td>
+<td>Allow <strong>editing</strong> of existing expense entries</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-E05</td>
+<td>Allow <strong>deletion</strong> of expense entries with confirmation</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-E06</td>
+<td>Filter expenses by <strong>date range</strong></td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-E07</td>
+<td>Show <strong>monthly expense total</strong> at top of screen</td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-E08</td>
+<td>Color-code expenses by category for quick visual identification</td>
+<td>Could Have</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="64-cows-screen">6.4 Cows Screen</h3>
+<p><strong>Route:</strong> <code>cows</code></p>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-C01</td>
+<td>Display list of all <strong>active cows</strong> registered on the farm</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-C02</td>
+<td>Allow <strong>adding a new cow</strong> with: Name, Breed, Tag Number</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-C03</td>
+<td>Allow <strong>editing</strong> cow details (name, breed, tag number)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-C04</td>
+<td>Allow <strong>deactivating</strong> a cow (soft delete — marks <code>isActive = false</code>)</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-C05</td>
+<td>Show <strong>per-cow income</strong> for the current/selected month</td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-C06</td>
+<td>Show <strong>per-cow milk production</strong> (liters) for the month</td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-C07</td>
+<td>Allow toggling between <strong>active and all cows</strong> view</td>
+<td>Could Have</td>
+</tr>
+<tr>
+<td>FR-C08</td>
+<td>Display cow <strong>tag number</strong> and <strong>breed</strong> in the list item</td>
+<td>Should Have</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="65-monthly-summary-screen">6.5 Monthly Summary Screen</h3>
+<p><strong>Route:</strong> <code>summary</code></p>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-S01</td>
+<td>Display a <strong>financial health badge</strong> (Profitable / Loss Month) for selected month</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-S02</td>
+<td>Display <strong>Financial Overview</strong> table: Total Milk Income, Total Expenses, Milk Produced, Profit per Liter</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-S03</td>
+<td>Display <strong>Expense Breakdown</strong> table with category-wise amounts, percentage share, and progress bars</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-S04</td>
+<td>Display <strong>Expense Pie Chart</strong> for visual breakdown</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-S05</td>
+<td>Display <strong>Actionable Insights</strong> based on financial ratios</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td>FR-S06</td>
+<td>Provide a <strong>"Share Monthly Report"</strong> button</td>
+<td>Should Have</td>
+</tr>
+<tr>
+<td>FR-S07</td>
+<td>Insights engine rules:</td>
+<td>Must Have</td>
+</tr>
+<tr>
+<td></td>
+<td>— Loss month → prompt to reduce highest expense category</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>— Fodder &gt; 50% of expenses → recommend home fodder cultivation</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>— Medical &gt; 20% of expenses → recommend preventive vaccination schedule</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>— Profit/liter between -₹5 and ₹5 → suggest rate negotiation or breed improvement</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>— Profit/liter &gt; ₹15 → recommend herd expansion</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>— Profitable month → recommend reinvesting 20% into fodder quality</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-non-functional-requirements">7. Non-Functional Requirements</h2>
+<h3 id="71-performance">7.1 Performance</h3>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-P01</td>
+<td>App must launch in under 2 seconds on mid-range Android devices</td>
+</tr>
+<tr>
+<td>NFR-P02</td>
+<td>All database queries must return within 500ms</td>
+</tr>
+<tr>
+<td>NFR-P03</td>
+<td>UI must maintain 60fps scrolling performance</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-usability">7.2 Usability</h3>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-U01</td>
+<td>The app must be usable by farmers with minimal smartphone literacy</td>
+</tr>
+<tr>
+<td>NFR-U02</td>
+<td>All currency values must be displayed in Indian Rupees (₹)</td>
+</tr>
+<tr>
+<td>NFR-U03</td>
+<td>App title/header must display in Kannada script (ಕ್ಷೀರ ಸಾಗರ)</td>
+</tr>
+<tr>
+<td>NFR-U04</td>
+<td>Bottom navigation must provide access to all 5 major screens</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-reliability-data-safety">7.3 Reliability &amp; Data Safety</h3>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-R01</td>
+<td>All data must persist locally using Room Database</td>
+</tr>
+<tr>
+<td>NFR-R02</td>
+<td>App must function fully offline — no internet connection required</td>
+</tr>
+<tr>
+<td>NFR-R03</td>
+<td>Soft-delete for cows must preserve associated milk entry history</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-compatibility">7.4 Compatibility</h3>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-C01</td>
+<td>Minimum Android SDK: API 26 (Android 8.0 Oreo)</td>
+</tr>
+<tr>
+<td>NFR-C02</td>
+<td>Target Android SDK: API 35 (Android 15)</td>
+</tr>
+<tr>
+<td>NFR-C03</td>
+<td>Must support edge-to-edge display on modern Android devices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-security">7.5 Security</h3>
+<table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-SEC01</td>
+<td>All data stored locally; no cloud transmission of farm financial data</td>
+</tr>
+<tr>
+<td>NFR-SEC02</td>
+<td>Room DB file stored in app-private storage</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-data-model-database-design">8. Data Model &amp; Database Design</h2>
+<p><strong>Database Name:</strong> <code>ksheera_sagara.db</code><br />
+<strong>ORM:</strong> Room (v1, no schema export)</p>
+<h3 id="81-entity-cow">8.1 Entity: <code>Cow</code></h3>
+<p><strong>Table:</strong> <code>cows</code></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>PK, Auto-increment</td>
+<td>Unique cow identifier</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>String</td>
+<td>NOT NULL</td>
+<td>Cow's name</td>
+</tr>
+<tr>
+<td><code>breed</code></td>
+<td>String</td>
+<td>Default: <code>""</code></td>
+<td>Breed (e.g., HF, Jersey, Gir)</td>
+</tr>
+<tr>
+<td><code>tagNumber</code></td>
+<td>String</td>
+<td>Default: <code>""</code></td>
+<td>Farm tag/ear tag number</td>
+</tr>
+<tr>
+<td><code>isActive</code></td>
+<td>Boolean</td>
+<td>Default: <code>true</code></td>
+<td>Soft-delete flag</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td>Long</td>
+<td>Default: now</td>
+<td>Record creation timestamp</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-entity-milkentry">8.2 Entity: <code>MilkEntry</code></h3>
+<p><strong>Table:</strong> <code>milk_entries</code></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>PK, Auto-increment</td>
+<td>Unique entry ID</td>
+</tr>
+<tr>
+<td><code>cowId</code></td>
+<td>Long?</td>
+<td>FK → <code>cows.id</code>, SET NULL on delete</td>
+<td>Associated cow</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Long</td>
+<td>NOT NULL</td>
+<td>Date (epoch millis)</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>String</td>
+<td>Default: <code>"Morning"</code></td>
+<td>Morning / Evening</td>
+</tr>
+<tr>
+<td><code>liters</code></td>
+<td>Double</td>
+<td>NOT NULL</td>
+<td>Milk quantity in liters</td>
+</tr>
+<tr>
+<td><code>fatPercent</code></td>
+<td>Double</td>
+<td>NOT NULL</td>
+<td>Fat percentage</td>
+</tr>
+<tr>
+<td><code>snfPercent</code></td>
+<td>Double</td>
+<td>Default: <code>0.0</code></td>
+<td>SNF percentage</td>
+</tr>
+<tr>
+<td><code>ratePerLiter</code></td>
+<td>Double</td>
+<td>NOT NULL</td>
+<td>Price per liter (₹)</td>
+</tr>
+<tr>
+<td><code>totalIncome</code></td>
+<td>Double</td>
+<td>Computed: liters × rate</td>
+<td>Total income for this entry</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>String</td>
+<td>Default: <code>""</code></td>
+<td>Optional notes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-entity-expense">8.3 Entity: <code>Expense</code></h3>
+<p><strong>Table:</strong> <code>expenses</code></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Long</td>
+<td>PK, Auto-increment</td>
+<td>Unique expense ID</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Long</td>
+<td>NOT NULL</td>
+<td>Date of expense (epoch millis)</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>ExpenseCategory (Enum)</td>
+<td>NOT NULL</td>
+<td>FODDER / MEDICAL / LABOR / ELECTRICITY / OTHER</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>Double</td>
+<td>NOT NULL</td>
+<td>Expense amount (₹)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>String</td>
+<td>Default: <code>""</code></td>
+<td>Optional description</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td>Long</td>
+<td>Default: now</td>
+<td>Record creation timestamp</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-technology-stack">9. Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Language</strong></td>
+<td>Kotlin</td>
+</tr>
+<tr>
+<td><strong>UI Framework</strong></td>
+<td>Jetpack Compose + Material 3</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>Room (SQLite)</td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>MVVM</td>
+</tr>
+<tr>
+<td><strong>State Management</strong></td>
+<td>StateFlow + collectAsState()</td>
+</tr>
+<tr>
+<td><strong>Navigation</strong></td>
+<td>Jetpack Navigation Compose</td>
+</tr>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Kotlin Coroutines + Flow</td>
+</tr>
+<tr>
+<td><strong>Build System</strong></td>
+<td>Gradle Kotlin DSL (<code>.kts</code>)</td>
+</tr>
+<tr>
+<td><strong>Min SDK</strong></td>
+<td>API 26 (Android 8.0)</td>
+</tr>
+<tr>
+<td><strong>Target SDK</strong></td>
+<td>API 35 (Android 15)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-application-architecture">10. Application Architecture</h2>
+<p>The application follows <strong>MVVM (Model-View-ViewModel)</strong> clean architecture:</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│                   UI Layer                        │
+│  Composable Screens (Jetpack Compose + Material3) │
+│  DashboardScreen │ IncomeLogScreen │ ExpenseLog   │
+│  CowsScreen      │ SummaryScreen                  │
+└─────────────────┬───────────────────────────────┘
+                  │ observes StateFlow
+┌─────────────────▼───────────────────────────────┐
+│               ViewModel Layer                     │
+│  DashboardViewModel │ IncomeViewModel            │
+│  ExpenseViewModel   │ CowsViewModel              │
+└─────────────────┬───────────────────────────────┘
+                  │ calls suspend functions / Flow
+┌─────────────────▼───────────────────────────────┐
+│              Repository Layer                     │
+│              DairyRepository                      │
+└─────────────────┬───────────────────────────────┘
+                  │ queries
+┌─────────────────▼───────────────────────────────┐
+│               Data Layer                          │
+│  Room Database (AppDatabase)                      │
+│  CowDao │ MilkEntryDao │ ExpenseDao              │
+│  Entities: Cow │ MilkEntry │ Expense             │
+└─────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="11-navigation-structure">11. Navigation Structure</h2>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Route</th>
+<th>Icon</th>
+<th>Start Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td><code>dashboard</code></td>
+<td>Dashboard</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>Income Log</td>
+<td><code>income</code></td>
+<td>WaterDrop</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Expense Log</td>
+<td><code>expenses</code></td>
+<td>Receipt</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cows</td>
+<td><code>cows</code></td>
+<td>Pets</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Monthly Summary</td>
+<td><code>summary</code></td>
+<td>Summarize</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Navigation Behavior:</strong>
+- <code>popUpTo(startDestination)</code> with <code>saveState = true</code> on all tab switches
+- <code>launchSingleTop = true</code> prevents duplicate back stack entries
+- Fade in/out transition animations between all screens</p>
+<hr />
+<h2 id="12-uiux-requirements">12. UI/UX Requirements</h2>
+<h3 id="121-design-theme">12.1 Design Theme</h3>
+<ul>
+<li><strong>Mode:</strong> Dark theme</li>
+<li><strong>Primary Background:</strong> Deep dark forest green (<code>#0D1B0F</code>)</li>
+<li><strong>Card Background:</strong> Dark card (<code>#1A2510</code>)</li>
+<li><strong>Accent Colors:</strong> Teal (<code>#40E0D0</code>) + Light Green (<code>#69F0AE</code>)</li>
+<li><strong>Profit Indicator:</strong> <code>#00C853</code> (green)</li>
+<li><strong>Loss Indicator:</strong> <code>#FF1744</code> (red)</li>
+</ul>
+<h3 id="122-category-color-coding">12.2 Category Color Coding</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fodder</td>
+<td>Amber / Orange</td>
+</tr>
+<tr>
+<td>Medical</td>
+<td>Red / Pink</td>
+</tr>
+<tr>
+<td>Labor</td>
+<td>Purple / Indigo</td>
+</tr>
+<tr>
+<td>Electricity</td>
+<td>Teal</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>Grey</td>
+</tr>
+</tbody>
+</table>
+<h3 id="123-visualizations">12.3 Visualizations</h3>
+<ul>
+<li><strong>Pie Chart:</strong> Custom Canvas-drawn (Compose <code>Canvas</code>) for expense breakdown</li>
+<li><strong>Progress Bars:</strong> <code>LinearProgressIndicator</code> for category share in Summary</li>
+<li><strong>Financial Health Banner:</strong> Dynamic gradient (green profit / red loss)</li>
+</ul>
+<hr />
+<h2 id="13-constraints-assumptions">13. Constraints &amp; Assumptions</h2>
+<h3 id="constraints">Constraints</h3>
+<ul>
+<li>The app is <strong>offline-only</strong>; no backend server or cloud sync is implemented</li>
+<li>Supports a <strong>single farmer / single farm</strong> profile</li>
+<li>No PDF generation is implemented in v1.0</li>
+</ul>
+<h3 id="assumptions">Assumptions</h3>
+<ul>
+<li>Farmer has Android 8.0+ device</li>
+<li>Milk is measured and sold in <strong>liters</strong></li>
+<li>Currency is <strong>Indian Rupees (₹)</strong></li>
+<li>Sessions are <strong>Morning</strong> and <strong>Evening</strong></li>
+<li>Fat % and SNF % come from dairy cooperative lactometer readings</li>
+</ul>
+<hr />
+<h2 id="14-future-enhancements">14. Future Enhancements</h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Enhancement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>PDF export of monthly report</td>
+</tr>
+<tr>
+<td>High</td>
+<td>WhatsApp / SMS sharing</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Cloud backup (Firebase / Google Drive)</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Multi-farm / multi-user support</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Cattle health records (vaccination, treatment history)</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Market price feed for milk rates</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Monthly trend charts (6–12 months)</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Daily entry reminder notifications</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Multi-language support (Hindi, Telugu, Tamil)</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Home screen widget for profit/loss</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Document prepared for the KsheeraSagara Android Application</em><br />
+<em>Dairy Financial Management System | Version 1.0 | May 2026</em></p>
+
+<div class="footer">
+  <strong>Ksheera Sagara</strong> — Dairy Financial Management System &nbsp;|&nbsp; PRD Version 1.0 &nbsp;|&nbsp; May 2026
+</div>
+</div>
+
+</body>
+</html>
